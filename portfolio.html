@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saad Hannout — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c26;--border:#2a2a38;
+  --accent:#6c63ff;--accent2:#ff6584;--accent3:#43e097;
+  --text:#f0f0f8;--muted:#8888aa;--card-bg:#16161f;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.4;pointer-events:none;z-index:0}
+.blob{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0;opacity:.15}
+.blob1{width:600px;height:600px;background:var(--accent);top:-200px;left:-200px}
+.blob2{width:500px;height:500px;background:var(--accent2);bottom:-150px;right:-150px}
+.blob3{width:400px;height:400px;background:var(--accent3);top:50%;left:50%;transform:translate(-50%,-50%)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px);background:rgba(10,10,15,.7);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.02em}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--accent);color:#fff;padding:.5rem 1.2rem;border-radius:6px;text-decoration:none;font-size:.85rem;font-weight:500;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+
+section{position:relative;z-index:1}
+
+#hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3rem 4rem;max-width:1100px;margin:0 auto}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.3);border-radius:100px;padding:.35rem 1rem;font-size:.8rem;color:var(--accent);margin-bottom:1.5rem;animation:fadeUp .6s ease both}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent3);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.2rem;animation:fadeUp .6s .1s ease both}
+h1 .line2{color:var(--accent)}
+.hero-desc{color:var(--muted);font-size:1.05rem;line-height:1.7;margin-bottom:2rem;animation:fadeUp .6s .2s ease both;font-weight:300}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .6s .3s ease both}
+.btn-primary{background:var(--accent);color:#fff;padding:.75rem 1.8rem;border-radius:8px;text-decoration:none;font-size:.95rem;font-weight:500;transition:transform .2s,opacity .2s}
+.btn-primary:hover{transform:translateY(-2px);opacity:.9}
+.btn-outline{border:1px solid var(--border);color:var(--text);padding:.75rem 1.8rem;border-radius:8px;text-decoration:none;font-size:.95rem;transition:border-color .2s,transform .2s}
+.btn-outline:hover{border-color:var(--accent);transform:translateY(-2px)}
+.hero-visual{animation:fadeUp .6s .2s ease both}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat-card{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:border-color .3s,transform .3s}
+.stat-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.stat-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;line-height:1}
+.stat-num span{color:var(--accent);font-size:1.4rem}
+.stat-label{color:var(--muted);font-size:.8rem;margin-top:.3rem;font-weight:300}
+.stat-card.accent-card{border-color:rgba(108,99,255,.4);background:rgba(108,99,255,.06)}
+
+#about{padding:6rem 3rem;max-width:1100px;margin:0 auto}
+.section-tag{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:.8rem}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;letter-spacing:-.02em;margin-bottom:2rem;line-height:1.15}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:start}
+.about-text{color:var(--muted);font-size:1rem;line-height:1.8;font-weight:300}
+.about-text p{margin-bottom:1rem}
+.highlight{color:var(--text);font-weight:400}
+.skills-block{margin-top:0}
+.skill-category{margin-bottom:1.5rem}
+.skill-cat-label{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.skill-tag{padding:.3rem .8rem;border-radius:6px;font-size:.8rem;border:1px solid var(--border);color:var(--muted);transition:all .2s}
+.skill-tag:hover{border-color:var(--accent);color:var(--accent);background:rgba(108,99,255,.08)}
+.skill-tag.hot{border-color:rgba(108,99,255,.4);color:var(--accent);background:rgba(108,99,255,.08)}
+
+#experience{padding:6rem 3rem;background:var(--surface);position:relative}
+.exp-inner{max-width:1100px;margin:0 auto}
+.timeline{margin-top:3rem;position:relative}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--accent),var(--accent2),transparent)}
+.tl-item{padding-left:2rem;margin-bottom:3rem;position:relative}
+.tl-dot{position:absolute;left:-5px;top:4px;width:11px;height:11px;border-radius:50%;border:2px solid var(--accent);background:var(--bg)}
+.tl-date{font-size:.75rem;color:var(--muted);letter-spacing:.08em;margin-bottom:.3rem;text-transform:uppercase}
+.tl-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;margin-bottom:.2rem}
+.tl-company{font-size:.85rem;color:var(--accent);margin-bottom:.6rem}
+.tl-desc{color:var(--muted);font-size:.9rem;line-height:1.7;font-weight:300}
+.tl-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem}
+.tl-tag{font-size:.72rem;padding:.2rem .6rem;border-radius:4px;background:rgba(108,99,255,.1);color:var(--accent);border:1px solid rgba(108,99,255,.2)}
+
+#projects{padding:6rem 3rem;max-width:1100px;margin:0 auto}
+.projects-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.filter-tabs{display:flex;gap:.5rem;flex-wrap:wrap}
+.filter-tab{padding:.4rem 1rem;border-radius:100px;font-size:.8rem;border:1px solid var(--border);color:var(--muted);background:transparent;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.filter-tab:hover{border-color:var(--accent);color:var(--accent)}
+.filter-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.project-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:all .3s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.project-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(108,99,255,.06),transparent);opacity:0;transition:opacity .3s}
+.project-card:hover{border-color:rgba(108,99,255,.5);transform:translateY(-4px)}
+.project-card:hover::before{opacity:1}
+.project-card.hidden{display:none}
+.project-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.2rem}
+.project-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.pi-blue{background:rgba(55,138,221,.15)}
+.pi-green{background:rgba(99,153,34,.15)}
+.pi-purple{background:rgba(108,99,255,.15)}
+.pi-amber{background:rgba(186,117,23,.15)}
+.pi-coral{background:rgba(216,90,48,.15)}
+.project-badge{font-size:.65rem;padding:.25rem .6rem;border-radius:100px;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+.badge-ml{background:rgba(255,101,132,.1);color:var(--accent2);border:1px solid rgba(255,101,132,.25)}
+.badge-bi{background:rgba(108,99,255,.1);color:var(--accent);border:1px solid rgba(108,99,255,.25)}
+.badge-sql{background:rgba(67,224,151,.1);color:var(--accent3);border:1px solid rgba(67,224,151,.25)}
+.badge-python{background:rgba(55,138,221,.1);color:#5aabf0;border:1px solid rgba(55,138,221,.25)}
+.project-title{font-family:'Syne',sans-serif;font-weight:600;font-size:1rem;margin-bottom:.5rem}
+.project-desc{color:var(--muted);font-size:.88rem;line-height:1.6;margin-bottom:1.2rem;font-weight:300;flex:1}
+.project-tools{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.project-tool{font-size:.72rem;padding:.2rem .55rem;border-radius:4px;background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+.project-links{display:flex;gap:.8rem;margin-top:auto}
+.proj-link{font-size:.8rem;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:.3rem;transition:color .2s;padding:.4rem .9rem;border-radius:6px;border:1px solid var(--border)}
+.proj-link:hover{color:var(--accent);border-color:var(--accent)}
+.proj-link svg{width:13px;height:13px;flex-shrink:0}
+
+#contact{padding:6rem 3rem;background:var(--surface);text-align:center}
+.contact-inner{max-width:600px;margin:0 auto}
+.contact-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;letter-spacing:-.03em;margin-bottom:1rem}
+.contact-sub{color:var(--muted);margin-bottom:2.5rem;font-weight:300}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.contact-link{display:flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;border-radius:8px;text-decoration:none;font-size:.9rem;transition:all .2s;border:1px solid var(--border);color:var(--muted)}
+.contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.contact-link.email{background:var(--accent);color:#fff;border-color:var(--accent)}
+.contact-link.email:hover{opacity:.9;color:#fff}
+
+footer{padding:2rem 3rem;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.8rem;position:relative;z-index:1}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  #hero{padding:7rem 1.5rem 3rem}
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  #about,#projects,#contact,#experience{padding:4rem 1.5rem}
+  .about-grid{grid-template-columns:1fr}
+  .projects-header{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<nav>
+  <div class="nav-logo">S<span>.</span>Hannout</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:saadhanout12345@email.com" class="nav-cta">Hire me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Available for opportunities</div>
+      <h1>Saad Hannout<br><span class="line2">Data Analyst</span></h1>
+      <p class="hero-desc">Computer Engineering graduate turning complex datasets into strategic decisions. Currently at the Ministry of Communications — building dashboards, pipelines, and real impact.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stats-grid">
+        <div class="stat-card accent-card">
+          <div class="stat-num">1000<span>+</span></div>
+          <div class="stat-label">Participants supported in nationwide initiative</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">5<span>+</span></div>
+          <div class="stat-label">Real-world projects delivered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4<span>+</span></div>
+          <div class="stat-label">BI & analytics tools mastered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">35<span>+</span></div>
+          <div class="stat-label">Students taught programming</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-tag reveal">About me</div>
+      <h2 class="section-title reveal">Turning raw data<br>into real decisions</h2>
+      <div class="about-text reveal">
+        <p>I'm a <span class="highlight">Computer Engineering graduate</span> from Al-Azhar University (Very Good with Honors) who went deep into data early — and stayed. I currently work as a Data Analyst at Egypt's Ministry of Communications on the Digital Pioneers Initiative, supporting programs at a national scale.</p>
+        <p>My edge is the combination of <span class="highlight">engineering problem-solving</span> with data storytelling — I don't just build dashboards, I make sure they answer the right questions and reach the right people.</p>
+        <p>Outside of work I teach programming to beginners, which keeps me sharp at explaining complex ideas simply.</p>
+      </div>
+    </div>
+    <div class="skills-block reveal">
+      <div class="skill-category">
+        <div class="skill-cat-label">BI & Visualization</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">Power BI</span><span class="skill-tag hot">DAX</span><span class="skill-tag">Looker Studio</span><span class="skill-tag">Tableau</span><span class="skill-tag">Matplotlib</span><span class="skill-tag">Seaborn</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Data & Programming</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">Python</span><span class="skill-tag hot">SQL</span><span class="skill-tag">Pandas</span><span class="skill-tag">Power Query</span><span class="skill-tag">Excel</span><span class="skill-tag">SQL Server</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Analytics</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Data Wrangling</span><span class="skill-tag">EDA</span><span class="skill-tag">Statistical Analysis</span><span class="skill-tag">Data Modeling</span><span class="skill-tag">ML Basics</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git & GitHub</span><span class="skill-tag">VS Code</span><span class="skill-tag">Jupyter</span><span class="skill-tag">Google Sheets</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="exp-inner">
+    <div class="section-tag reveal">Career</div>
+    <h2 class="section-title reveal">Experience & Internships</h2>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Jan 2026 — Present</div>
+        <div class="tl-title">Data Analyst — Quality Team</div>
+        <div class="tl-company">Ministry of Communications & IT · Digital Pioneers Initiative (Digilians)</div>
+        <div class="tl-desc">Led nationwide data analysis efforts in collaboration with the Egyptian Military Academy, supporting 1,000+ participants. Designed interactive dashboards to track KPIs and trends across the initiative.</div>
+        <div class="tl-tags"><span class="tl-tag">Power BI</span><span class="tl-tag">Looker Studio</span><span class="tl-tag">Excel</span><span class="tl-tag">Power Query</span><span class="tl-tag">Google Sheets</span></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Aug 2025 — Present</div>
+        <div class="tl-title">Programming Instructor</div>
+        <div class="tl-company">3C Online Coding School</div>
+        <div class="tl-desc">Delivered programming sessions to 35+ students. Designed interactive exercises that enhanced problem-solving and analytical thinking among beginners.</div>
+        <div class="tl-tags"><span class="tl-tag">Teaching</span><span class="tl-tag">Curriculum Design</span><span class="tl-tag">Problem Solving</span></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Jul 2025 — Aug 2025</div>
+        <div class="tl-title">Data Analytics Engineer Intern</div>
+        <div class="tl-company">GB Corp</div>
+        <div class="tl-desc">Developed interactive dashboards for automotive sales, tire performance, and market research. Integrated external market data to support strategic decisions.</div>
+        <div class="tl-tags"><span class="tl-tag">Power BI</span><span class="tl-tag">Excel</span><span class="tl-tag">Data Storytelling</span></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Apr 2024 — Oct 2024</div>
+        <div class="tl-title">IBM Data Science Intern</div>
+        <div class="tl-company">NTI · Digital Egypt Builders Initiative</div>
+        <div class="tl-desc">Completed the full IBM Data Science track — data analysis, machine learning, and visualization using Python. Worked on multiple real-world projects including EDA and predictive modeling.</div>
+        <div class="tl-tags"><span class="tl-tag">Python</span><span class="tl-tag">Machine Learning</span><span class="tl-tag">EDA</span><span class="tl-tag">IBM Data Science</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-header">
+    <div>
+      <div class="section-tag reveal">Work</div>
+      <h2 class="section-title reveal" style="margin-bottom:0">Projects</h2>
+    </div>
+    <div class="filter-tabs reveal">
+      <button class="filter-tab active" onclick="filterProjects('all',this)">All (5)</button>
+      <button class="filter-tab" onclick="filterProjects('bi',this)">Power BI</button>
+      <button class="filter-tab" onclick="filterProjects('python',this)">Python & ML</button>
+      <button class="filter-tab" onclick="filterProjects('excel',this)">Excel</button>
+    </div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal" data-tags="bi excel">
+      <div class="project-top">
+        <div class="project-icon pi-blue">&#9749;</div>
+        <span class="project-badge badge-bi">Power BI</span>
+      </div>
+      <div class="project-title">Coffee Shop Sales Analysis</div>
+      <div class="project-desc">Analyzed retail sales data to uncover actionable insights and enhance coffee shop performance — covering revenue trends, peak hours, and best-selling products across multiple locations.</div>
+      <div class="project-tools">
+        <span class="project-tool">Excel</span><span class="project-tool">Power BI</span><span class="project-tool">Power Query</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Saadhannout/Coffee-Shop-Sales-" class="proj-link" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-tags="bi excel">
+      <div class="project-top">
+        <div class="project-icon pi-purple">&#128722;</div>
+        <span class="project-badge badge-bi">Power BI</span>
+      </div>
+      <div class="project-title">E-Commerce Store Analysis</div>
+      <div class="project-desc">Identified sales trends, customer behavior, and top-performing products. Provided strategic recommendations to promote high-margin products and optimize inventory for peak seasons.</div>
+      <div class="project-tools">
+        <span class="project-tool">Power BI</span><span class="project-tool">Power Query</span><span class="project-tool">Excel</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Saadhannout/E-Commerce-Store" class="proj-link" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-tags="bi">
+      <div class="project-top">
+        <div class="project-icon pi-green">&#9917;</div>
+        <span class="project-badge badge-bi">Power BI</span>
+      </div>
+      <div class="project-title">FIFA World Cup Analysis (1930–2022)</div>
+      <div class="project-desc">Comprehensive analysis of 92 years of World Cup history — match results, team performance, FIFA rankings correlation, top scorers, and record-breaking stats in an interactive dashboard.</div>
+      <div class="project-tools">
+        <span class="project-tool">Power BI</span><span class="project-tool">DAX</span><span class="project-tool">Excel</span><span class="project-tool">Power Query</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Saadhannout/WorldCup-Data-Analysis" class="proj-link" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-tags="python">
+      <div class="project-top">
+        <div class="project-icon pi-amber">&#128664;</div>
+        <span class="project-badge badge-ml">ML</span>
+      </div>
+      <div class="project-title">Used Car Price Prediction</div>
+      <div class="project-desc">Applied regression models (Linear, Decision Tree) to predict used car prices. Evaluated model performance with R² and RMSE. EDA with Seaborn & Matplotlib, results visualized in Power BI.</div>
+      <div class="project-tools">
+        <span class="project-tool">Python</span><span class="project-tool">Scikit-learn</span><span class="project-tool">Power BI</span><span class="project-tool">Seaborn</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Saadhannout/Regression-of-Used-Car-Prices" class="proj-link" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-tags="python">
+      <div class="project-top">
+        <div class="project-icon pi-coral">&#129363;</div>
+        <span class="project-badge badge-python">Python</span>
+      </div>
+      <div class="project-title">Diet Recommendation System</div>
+      <div class="project-desc">Built a data-driven diet recommendation system using Python — analyzing nutritional data to provide personalized meal suggestions based on user health goals and dietary requirements.</div>
+      <div class="project-tools">
+        <span class="project-tool">Python</span><span class="project-tool">Pandas</span><span class="project-tool">Data Analysis</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Saadhannout/Diet_Recommendation" class="proj-link" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-tag reveal" style="display:inline-block">Let's connect</div>
+    <h2 class="contact-title reveal">Open to new<br>opportunities</h2>
+    <p class="contact-sub reveal">Whether it's a full-time role, a freelance project, or just a conversation about data — I'm always happy to talk.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:saadhanout12345@email.com" class="contact-link email">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+        Email me
+      </a>
+      <a href="https://www.linkedin.com/in/saad-hannout-44329323a/" class="contact-link" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/Saadhannout" class="contact-link" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with precision &middot; Saad Mahmoud Hannout &middot; Cairo, Egypt &middot; 2026</p>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: .1 });
+reveals.forEach(el => obs.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+function filterProjects(tag, btn) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(card => {
+    if (tag === 'all') { card.classList.remove('hidden'); }
+    else {
+      const tags = card.dataset.tags || '';
+      card.classList.toggle('hidden', !tags.includes(tag));
+    }
+  });
+}
+</script>
+</body>
+</html>
